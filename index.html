@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Via Legal - O Jogo do Trânsito</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <h1>🚦 Via Legal</h1>
+            <p>O Jogo Educativo de Trânsito - Responda perguntas sobre as leis para ganhar vantagem!</p>
+        </header>
+        
+        <main>
+            <div id="board" class="board">
+                <!-- Casas do tabuleiro geradas via JS -->
+            </div>
+            
+            <div class="controls-panel">
+                <div class="difficulty-selector">
+                    <label for="difficulty-select">Nível das Perguntas:</label>
+                    <select id="difficulty-select" class="dropdown">
+                        <option value="facil">Nível Fácil</option>
+                        <option value="medio">Nível Médio</option>
+                        <option value="dificil">Nível Difícil</option>
+                    </select>
+                </div>
+                
+                <div class="dice-container">
+                    <div id="dice" class="dice">🎲</div>
+                    <button id="roll-btn" class="btn">Rolar Dado</button>
+                </div>
+                
+                <div class="info-panel">
+                    <h2 id="turn-indicator">Sua Vez!</h2>
+                    <div id="action-message" class="message">Bem-vindo(a)! Role o dado para iniciar a corrida.</div>
+                </div>
+                
+                <div class="players-info">
+                    <div class="player-card player1">
+                        <span class="avatar">🚙</span>
+                        <div class="p-details">
+                            <div class="p-name">Jogador 1</div>
+                            <div id="p1-pos" class="p-pos">Casa 0</div>
+                        </div>
+                    </div>
+                    <div class="player-card player2">
+                        <span class="avatar">🚕</span>
+                        <div class="p-details">
+                            <div class="p-name">Jogador 2</div>
+                            <div id="p2-pos" class="p-pos">Casa 0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <dialog id="modal">
+            <h2 id="modal-title">Evento!</h2>
+            <p id="modal-desc">Descrição do evento.</p>
+            
+            <div id="quiz-container" style="display: none;">
+                <p id="quiz-question" class="question-text"></p>
+                <div id="quiz-options" class="options-container"></div>
+            </div>
+
+            <button id="modal-close" class="btn">Confirmar</button>
+        </dialog>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
